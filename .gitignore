@@ -1,0 +1,21 @@
+# v0 runtime files (should only exist in preview, not in git)
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+
+# Dependencies and build
+node_modules/
+.pnpm-store/
+.next/
+.turbo/
+out/
+
+# Environment
+.env
+.env*.local
+
+# OS and IDE
+.DS_Store
+*.log
+.vscode/
+.idea/
