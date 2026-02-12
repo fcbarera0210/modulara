@@ -32,8 +32,15 @@ export const tenants = pgTable("tenants", {
   slug: text("slug").notNull().unique(),
   themeConfig: jsonb("theme_config").$type<{
     primary?: string
+    secondary?: string
+    accent?: string
+    badgeColor?: string
     borderRadius?: string
     fontFamily?: string
+    fontHeading?: string
+    fontBody?: string
+    fontSizeBase?: string
+    fontSizeHeading?: string
   }>(),
   ownerId: uuid("owner_id")
     .notNull()

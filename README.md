@@ -58,15 +58,27 @@ pnpm db:push
 2. **Login** (`/login`) → Auth.js credenciales; redirige a onboarding o dashboard.
 3. **Onboarding** (`/onboarding`) → crear primera organización (tenant); redirige al dashboard.
 4. **Dashboard** (`/[tenantId]`) → panel con resumen, KPIs y próximas citas (UI v0).
+5. **Configuración** (`/[tenantId]/settings`) → tema por tenant: colores (paletas predefinidas), bordes, tipografía (Google Fonts) y tamaños de fuente. El contraste del texto sobre botones y badges se ajusta automáticamente (WCAG).
+
+## Tema por tenant
+
+Cada organización puede personalizar su apariencia en **Configuración**:
+
+- **Colores**: paletas predefinidas (primario, secundario, acento, badges) para mantener buen contraste.
+- **Tipografía**: 5 fuentes de Google Fonts (Inter, Open Sans, Roboto, Lato, Poppins) para títulos y cuerpo.
+- **Bordes y tamaños**: radio de bordes y tamaños de fuente base/títulos.
+- **Contraste**: el color del texto sobre fondos primario/secundario/acento/badge se calcula automáticamente para cumplir WCAG AA.
+
+La barra lateral del dashboard es fija en altura (`sticky`, viewport) para que todos los iconos (incl. cerrar sesión) queden visibles sin scroll.
 
 ## Estructura del proyecto
 
 ```
 app/           # Rutas Next.js (auth, dashboard, api)
-components/    # UI (Shadcn + componentes v0)
+components/    # UI (Shadcn, sidebar, theme provider, dashboard)
 db/schema/     # Esquema Drizzle (core + appointments)
-lib/           # auth, db, utils
-modules/core/  # Lógica de negocio: usuarios, tenants, memberships
+lib/           # auth, db, utils, theme-options
+modules/core/  # Lógica de negocio: usuarios, tenants, memberships, tema
 drizzle/       # Migraciones SQL
 ```
 

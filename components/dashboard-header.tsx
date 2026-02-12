@@ -58,12 +58,12 @@ export function DashboardHeader({ user }: DashboardHeaderProps) {
 
       {/* Search */}
       <div className="hidden max-w-sm flex-1 md:flex md:justify-center">
-        <div className="relative w-full max-w-xs">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <div className="relative w-full max-w-xs text-secondary-foreground">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Buscar..."
-            className="h-9 w-full rounded-xl border-0 bg-secondary pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            className="h-9 w-full rounded-xl border-0 bg-secondary pl-9 pr-4 text-sm text-secondary-foreground placeholder:text-secondary-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
       </div>

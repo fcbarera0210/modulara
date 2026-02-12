@@ -56,7 +56,7 @@ export function KpiCards() {
                 className={
                   kpi.accent
                     ? "flex h-9 w-9 items-center justify-center rounded-xl bg-primary-foreground/15"
-                    : "flex h-9 w-9 items-center justify-center rounded-xl bg-secondary"
+                    : "flex h-9 w-9 items-center justify-center rounded-xl bg-secondary text-secondary-foreground"
                 }
               >
                 <kpi.icon className="h-4 w-4" />

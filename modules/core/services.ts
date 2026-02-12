@@ -12,6 +12,15 @@ export async function getUserByEmail(email: string) {
   return user ?? null
 }
 
+export async function getTenantById(tenantId: string) {
+  const [tenant] = await db
+    .select()
+    .from(tenants)
+    .where(eq(tenants.id, tenantId))
+    .limit(1)
+  return tenant ?? null
+}
+
 export async function getTenantsForUser(userId: string) {
   return db
     .select({
@@ -71,4 +80,32 @@ export async function userCanAccessTenant(
     )
     .limit(1)
   return !!row
+}
+
+export type TenantThemeConfig = {
+  primary?: string
+  secondary?: string
+  accent?: string
+  badgeColor?: string
+  borderRadius?: string
+  fontFamily?: string
+  fontHeading?: string
+  fontBody?: string
+  fontSizeBase?: string
+  fontSizeHeading?: string
+}
+
+export async function updateTenantTheme(
+  tenantId: string,
+  themeConfig: TenantThemeConfig
+) {
+  const [tenant] = await db
+    .update(tenants)
+    .set({
+      themeConfig,
+      updatedAt: new Date(),
+    })
+    .where(eq(tenants.id, tenantId))
+    .returning()
+  return tenant ?? null
 }

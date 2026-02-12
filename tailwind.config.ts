@@ -12,7 +12,13 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-heading)', 'var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-body)', 'var(--font-geist-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'monospace'],
+      },
+      fontSize: {
+        base: ['var(--font-size-base)', { lineHeight: '1.5' }],
+        heading: ['var(--font-size-heading)', { lineHeight: '1.25' }],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -52,6 +58,10 @@ const config: Config = {
         warning: {
           DEFAULT: 'hsl(var(--warning))',
           foreground: 'hsl(var(--warning-foreground))',
+        },
+        badge: {
+          DEFAULT: 'hsl(var(--badge))',
+          foreground: 'hsl(var(--badge-foreground))',
         },
         surface: 'hsl(var(--surface))',
         border: 'hsl(var(--border))',

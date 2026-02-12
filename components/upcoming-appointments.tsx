@@ -87,7 +87,7 @@ export function UpcomingAppointments() {
         {appointments.map((apt, i) => (
           <div
             key={i}
-            className="grid grid-cols-[1fr_1fr_auto_auto] items-center gap-4 rounded-xl bg-surface px-4 py-3 transition-colors hover:bg-secondary"
+            className="group grid grid-cols-[1fr_1fr_auto_auto] items-center gap-4 rounded-xl bg-surface px-4 py-3 transition-colors hover:bg-secondary"
           >
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
@@ -97,21 +97,21 @@ export function UpcomingAppointments() {
                   {apt.initials}
                 </AvatarFallback>
               </Avatar>
-              <span className="text-sm font-medium text-card-foreground">
+              <span className="text-sm font-medium text-card-foreground group-hover:text-secondary-foreground">
                 {apt.client}
               </span>
             </div>
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-muted-foreground group-hover:text-secondary-foreground">
               {apt.service}
             </span>
-            <span className="w-24 text-center font-mono text-sm text-muted-foreground">
+            <span className="w-24 text-center font-mono text-sm text-muted-foreground group-hover:text-secondary-foreground">
               {apt.time}
             </span>
             <div className="flex w-24 items-center justify-end gap-1.5">
               <span
-                className={`inline-block h-1.5 w-1.5 rounded-full ${getStatusStyle(apt.status)} bg-current`}
+                className={`inline-block h-1.5 w-1.5 rounded-full ${getStatusStyle(apt.status)} bg-current group-hover:bg-secondary-foreground`}
               />
-              <span className={`text-sm font-medium ${getStatusStyle(apt.status)}`}>
+              <span className={`text-sm font-medium ${getStatusStyle(apt.status)} group-hover:text-secondary-foreground`}>
                 {apt.status}
               </span>
             </div>

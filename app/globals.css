@@ -48,6 +48,12 @@
     --warning: 38 92% 50%;
     --warning-foreground: 220 15% 15%;
     --surface: 0 0% 98%;
+    --badge: 220 15% 15%;
+    --badge-foreground: 0 0% 100%;
+    --font-heading: var(--font-geist-sans);
+    --font-body: var(--font-geist-sans);
+    --font-size-base: 1rem;
+    --font-size-heading: 1.5rem;
   }
   .dark {
     --background: 225 20% 8%;
@@ -87,6 +93,12 @@
     --warning: 38 92% 50%;
     --warning-foreground: 220 15% 15%;
     --surface: 225 15% 10%;
+    --badge: 0 0% 100%;
+    --badge-foreground: 225 15% 10%;
+    --font-heading: var(--font-geist-sans);
+    --font-body: var(--font-geist-sans);
+    --font-size-base: 1rem;
+    --font-size-heading: 1.5rem;
   }
 }
 
@@ -96,5 +108,11 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-heading);
   }
 }

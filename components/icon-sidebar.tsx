@@ -36,7 +36,7 @@ export function IconSidebar({ tenantId }: IconSidebarProps) {
 
   return (
     <TooltipProvider delayDuration={0}>
-      <aside className="flex w-[72px] shrink-0 flex-col items-center bg-sidebar py-6">
+      <aside className="sticky top-0 flex h-screen w-[72px] shrink-0 flex-col items-center bg-sidebar py-6">
         {/* Logo */}
         <Link
           href={`/${tenantId}`}

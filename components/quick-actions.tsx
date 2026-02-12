@@ -16,7 +16,7 @@ export function QuickActions() {
           className={
             action.active
               ? "flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
-              : "flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-secondary"
+              : "flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground"
           }
         >
           <action.icon className="h-4 w-4" />
